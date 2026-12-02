@@ -21,7 +21,7 @@ module ScalewayDDNS
 
       loop do
         Log.info { "Starting DNS update..." }
-        update
+        update_safely
         Log.info { "DNS update finished, sleeping..." }
         sleep(@config.idle_minutes.minutes)
       end
@@ -42,8 +42,13 @@ module ScalewayDDNS
       record_types = ips.keys.compact_map { |version| RECORD_TYPES[version]? }
       zone_records = {} of String => Array(AddressRecord)
       @config.domain_list.each { |entry| update_domain(entry, ips, record_types, zone_records) }
-    rescue exception : IPError
-      Log.error { exception.message }
+    end
+
+    # Runs `update`, logging any unexpected error so that a single failed cycle does not stop the service.
+    def update_safely : Nil
+      update
+    rescue exception
+      Log.error(exception: exception) { "DNS update failed, retrying next cycle" }
     end
 
     private def raise_if_misconfigured

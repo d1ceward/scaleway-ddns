@@ -2,6 +2,9 @@ require "spec"
 require "webmock"
 require "../src/scaleway_ddns"
 
+# Retries would otherwise slow every spec stubbing a server error.
+ScalewayDDNS::HTTPHelper.retry_delay = 0.seconds
+
 module CLIHelper
   # Environment variables read by the program, cleared so that the ambient
   # environment cannot influence the specs.

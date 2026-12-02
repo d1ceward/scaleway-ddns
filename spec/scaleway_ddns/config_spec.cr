@@ -69,6 +69,12 @@ describe ScalewayDDNS::Config do
       config.idle_minutes.should eq(60)
     end
 
+    it "uses the default value when IDLE_MINUTES is out of range" do
+      ENV["IDLE_MINUTES"] = "0"
+      config = ScalewayDDNS::Config.new
+      config.idle_minutes.should eq(60)
+    end
+
     it "handles non-integer values gracefully" do
       ENV["IDLE_MINUTES"] = "notanumber"
       config = ScalewayDDNS::Config.new

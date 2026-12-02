@@ -132,4 +132,13 @@ describe ScalewayDDNS::Updater do
       ScalewayDDNS::Updater.new(build_config(["home.example.com"])).update
     end
   end
+
+  describe "#update_safely" do
+    it "logs an unexpected error instead of raising" do
+      WebMock.stub(:get, IPIFY_URL).to_return(status: 200, body: "127.0.0.1")
+      WebMock.stub(:get, records_url("example.com")).to_return(status: 200, body: "not json")
+
+      ScalewayDDNS::Updater.new(build_config(["home.example.com"])).update_safely
+    end
+  end
 end
