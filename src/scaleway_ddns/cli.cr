@@ -11,11 +11,10 @@ module ScalewayDDNS
     end
 
     private def start_updater : Nil
-      Process.on_terminate do |reason|
-        if reason.aborted? || reason.interrupted? || reason.session_ended?
-          STDOUT.puts("terminating gracefully...")
-          exit(0)
-        end
+      # Trapping SIGINT, SIGTERM and SIGHUP replaces their default behavior, so every one of them must exit.
+      Process.on_terminate do
+        STDOUT.puts("terminating gracefully...")
+        exit(0)
       end
       ScalewayDDNS::Updater.new(config).run
     end

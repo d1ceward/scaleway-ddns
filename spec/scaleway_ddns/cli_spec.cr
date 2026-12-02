@@ -42,4 +42,25 @@ describe ScalewayDDNS::CLI do
     status.exit_code.should eq(1)
     output.should contain("not a valid option")
   end
+
+  {Signal::INT, Signal::TERM, Signal::HUP}.each do |signal|
+    it "exits gracefully on #{signal}" do
+      # No IP version enabled, so the cycle ends without any network call and the service goes to sleep.
+      env = {"SCW_SECRET_KEY" => "dummy", "DOMAIN_LIST" => "example.com", "ENABLE_IPV4" => "false",
+             "ENABLE_IPV6" => "false"}
+      process_env = CLIHelper::PROGRAM_ENV_KEYS.to_h { |key| {key, nil.as(String?)} }.merge(env)
+      process = Process.new(CLIHelper.binary, ["run"], env: process_env, output: :pipe)
+      output = process.output
+
+      until (line = output.gets).nil? || line.includes?("sleeping"); end
+      process.signal(signal)
+
+      # Kill a process that ignored the signal so that a regression fails instead of hanging the suite.
+      50.times { process.terminated? ? break : sleep(0.1.seconds) }
+      process.terminate(graceful: false) unless process.terminated?
+
+      output.gets_to_end.should contain("terminating gracefully")
+      process.wait.exit_code.should eq(0)
+    end
+  end
 end
