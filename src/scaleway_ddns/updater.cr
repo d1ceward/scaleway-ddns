@@ -119,7 +119,7 @@ module ScalewayDDNS
       return if ip.empty?
 
       address_record = address_records.find do |record|
-        record[:name] == sub_domain && record[:type] == record_type
+        record.name == sub_domain && record.type == record_type
       end
 
       unless address_record
@@ -127,7 +127,7 @@ module ScalewayDDNS
         return
       end
 
-      if address_record[:data] == ip
+      if address_record.data == ip
         Log.info { "Identical #{record_type} address for #{domain}, no update required" }
         return
       end
