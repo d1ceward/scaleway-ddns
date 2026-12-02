@@ -69,7 +69,11 @@ services:
 - `IDLE_MINUTES`: Minutes between IP checks (default: 60, min: 1, max: 1440).
 - `DOMAIN_LIST`: Comma-separated domains to update, see below.
 - `ENABLE_IPV4`: Set to `true` or `false` to enable/disable IPv4 updates (default: `true`).
-- `ENABLE_IPV6`: Set to `true` or `false` to enable/disable IPv6 updates (default: `true`).
+- `ENABLE_IPV6`: Set to `true` or `false` to enable/disable IPv6 updates (default: `true`). Disable it on
+  hosts without IPv6 connectivity, such as Docker's default bridge network: otherwise every cycle waits for
+  the IPv6 lookups to time out and logs a warning.
+- `LOG_LEVEL`: Log verbosity, one of `TRACE`, `DEBUG`, `INFO`, `NOTICE`, `WARN`, `ERROR`, `FATAL` or `NONE`
+  (default: `INFO`).
 
 **Domains and DNS zones:**
 
@@ -116,13 +120,13 @@ Documentation available here : https://d1ceward.github.io/scaleway-ddns/
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/d1ceward/scaleway-ddns. By contributing you agree to abide by the Code of Merit.
+Bug reports and pull requests are welcome on GitHub at https://github.com/d1ceward/scaleway-ddns. By contributing you agree to abide by the [Code of Merit](CODE_OF_CONDUCT.md).
 
 1. Fork it (<https://github.com/d1ceward/scaleway-ddns/fork>)
-2. Create your feature branch (`git checkout -b my-new-feature`)
+2. Create your branch from `develop` (`git checkout -b feature/my-new-feature develop`)
 3. Commit your changes (`git commit -am 'Add some feature'`)
-4. Push to the branch (`git push origin my-new-feature`)
-5. Create a new Pull Request
+4. Push to the branch (`git push origin feature/my-new-feature`)
+5. Create a new Pull Request targeting `develop`
 
 ## Development building and running
 
