@@ -39,8 +39,14 @@ module ScalewayDDNS
     end
 
     private def parse_idle_minutes_from_env : Int32
-      idle = ENV["IDLE_MINUTES"]?.try(&.to_i?) || DEFAULT_IDLE_MINUTES
-      IDLE_MINUTES_RANGE.includes?(idle) ? idle : DEFAULT_IDLE_MINUTES
+      value = ENV["IDLE_MINUTES"]?
+      return DEFAULT_IDLE_MINUTES if value.nil?
+
+      idle = value.to_i?
+      return idle if idle && IDLE_MINUTES_RANGE.includes?(idle)
+
+      Log.warn { "Invalid IDLE_MINUTES '#{value}', expected #{IDLE_MINUTES_RANGE}, using the default" }
+      DEFAULT_IDLE_MINUTES
     end
 
     private def parse_domain_list_from_env : Array(String)
