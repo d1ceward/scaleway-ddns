@@ -1,6 +1,6 @@
 module ScalewayDDNS
   # An address record as returned by the Scaleway API.
-  alias AddressRecord = Hash(Symbol, String | Int32)
+  record AddressRecord, id : String, data : String, name : String, ttl : Int32, type : String
 
   class Request
     SCW_API_HOST = "api.scaleway.com"
@@ -41,12 +41,12 @@ module ScalewayDDNS
         changes: [
           {
             set: {
-              id:      record[:id].to_s,
+              id:      record.id,
               records: [
                 {
                   data: ip,
-                  name: record[:name].to_s,
-                  ttl:  record[:ttl],
+                  name: record.name,
+                  ttl:  record.ttl,
                   type: record_type,
                 },
               ],
@@ -77,13 +77,13 @@ module ScalewayDDNS
     end
 
     private def build_record(record : JSON::Any, type : String) : AddressRecord
-      {
-        :id   => record["id"]?.to_s,
-        :data => record["data"]?.to_s,
-        :name => record["name"]?.to_s,
-        :ttl  => record["ttl"]?.try(&.as_i?) || DEFAULT_TTL,
-        :type => type,
-      } of Symbol => String | Int32
+      AddressRecord.new(
+        id: record["id"]?.to_s,
+        data: record["data"]?.to_s,
+        name: record["name"]?.to_s,
+        ttl: record["ttl"]?.try(&.as_i?) || DEFAULT_TTL,
+        type: type,
+      )
     end
 
     private def execute_request(

@@ -23,11 +23,11 @@ describe ScalewayDDNS::Request do
       WebMock.stub(:get, list_url.call("AAAA", 1)).to_return(status: 200, body: "{\"records\":[]}")
       records = request.address_record_list(domain)
       records.size.should eq(2)
-      records[0][:id].should eq("1")
-      records[0][:data].should eq("127.0.0.1")
-      records[0][:name].should eq("@")
-      records[0][:ttl].should eq(60)
-      records[0][:type].should eq("A")
+      records[0].id.should eq("1")
+      records[0].data.should eq("127.0.0.1")
+      records[0].name.should eq("@")
+      records[0].ttl.should eq(60)
+      records[0].type.should eq("A")
     end
 
     it "only queries the requested record types" do
@@ -40,7 +40,7 @@ describe ScalewayDDNS::Request do
       WebMock.stub(:get, list_url.call("A", 1))
         .to_return(status: 200, body: {"records": [{"id": "1", "data": "127.0.0.1", "name": "@"}]}.to_json)
       records = request.address_record_list(domain, ["A"])
-      records[0][:ttl].should eq(ScalewayDDNS::Request::DEFAULT_TTL)
+      records[0].ttl.should eq(ScalewayDDNS::Request::DEFAULT_TTL)
     end
 
     it "walks through every page of records" do
@@ -56,7 +56,7 @@ describe ScalewayDDNS::Request do
 
       records = request.address_record_list(domain, ["A"])
       records.size.should eq(page_size + 1)
-      records.last[:name].should eq("last")
+      records.last.name.should eq("last")
     end
 
     it "raises on unauthorized response" do
@@ -75,9 +75,7 @@ describe ScalewayDDNS::Request do
   end
 
   describe "#update_address_record" do
-    record = {
-      :id => "1", :name => "@", :ttl => 60, :data => "127.0.0.1", :type => "A",
-    } of Symbol => String | Int32
+    record = ScalewayDDNS::AddressRecord.new(id: "1", data: "127.0.0.1", name: "@", ttl: 60, type: "A")
     ip = "127.0.0.2"
     update_url = "https://api.scaleway.com/domain/v2beta1/dns-zones/#{domain}/records"
     update_body = {
