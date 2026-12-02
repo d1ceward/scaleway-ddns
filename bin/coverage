@@ -4,7 +4,7 @@ trap "exit" INT
 
 echo "require \"./spec/**\"" > run_tests.cr
 
-crystal build run_tests.cr -D skip-integration
+crystal build run_tests.cr
 
 kcov \
   --clean \
