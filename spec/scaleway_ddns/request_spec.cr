@@ -66,6 +66,14 @@ describe ScalewayDDNS::Request do
       end
     end
 
+    it "includes the API error message" do
+      WebMock.stub(:get, list_url.call("A", 1))
+        .to_return(status: 403, body: {"message": "insufficient permissions"}.to_json)
+      expect_raises(ScalewayDDNS::RequestError, /HTTP 403: insufficient permissions/) do
+        request.address_record_list(domain, ["A"])
+      end
+    end
+
     it "raises on timeout response" do
       WebMock.stub(:get, list_url.call("A", 1)).to_return(status: 408, body: "")
       expect_raises(ScalewayDDNS::RequestError) do

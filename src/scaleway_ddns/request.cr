@@ -103,7 +103,14 @@ module ScalewayDDNS
     private def parse_response(response : HTTP::Client::Response) : JSON::Any
       return JSON.parse(response.body) if response.status_code == 200
 
-      raise RequestError.new(response.status_code)
+      raise RequestError.new(response.status_code, api_error_message(response.body))
+    end
+
+    # Extracts the `message` field of a Scaleway error body, if any.
+    private def api_error_message(body : String) : String?
+      JSON.parse(body)["message"]?.try(&.as_s?)
+    rescue JSON::ParseException
+      nil
     end
   end
 end
