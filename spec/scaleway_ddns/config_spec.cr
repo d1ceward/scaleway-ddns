@@ -138,10 +138,10 @@ describe ScalewayDDNS::Config do
   end
 
   describe "#enable_ipv6" do
-    it "defaults to true if unset" do
+    it "defaults to false if unset" do
       ENV.delete("ENABLE_IPV6")
       config = ScalewayDDNS::Config.new
-      config.enable_ipv6?.should be_true
+      config.enable_ipv6?.should be_false
     end
 
     it "parses falsy values as false" do

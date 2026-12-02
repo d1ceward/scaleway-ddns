@@ -61,7 +61,7 @@ services:
       IDLE_MINUTES: 10
       DOMAIN_LIST: myfirstdomain.com,anotherone.com
       ENABLE_IPV4: true   # Optional, enables IPv4 address updates (default: true)
-      ENABLE_IPV6: false  # Optional, enables IPv6 address updates (default: true)
+      ENABLE_IPV6: false  # Optional, enables IPv6 address updates (default: false)
 ```
 
 **Environment Variables:**
@@ -69,9 +69,9 @@ services:
 - `IDLE_MINUTES`: Minutes between IP checks (default: 60, min: 1, max: 1440).
 - `DOMAIN_LIST`: Comma-separated domains to update, see below.
 - `ENABLE_IPV4`: Set to `true` or `false` to enable/disable IPv4 updates (default: `true`).
-- `ENABLE_IPV6`: Set to `true` or `false` to enable/disable IPv6 updates (default: `true`). Disable it on
-  hosts without IPv6 connectivity, such as Docker's default bridge network: otherwise every cycle waits for
-  the IPv6 lookups to time out and logs a warning.
+- `ENABLE_IPV6`: Set to `true` or `false` to enable/disable IPv6 updates (default: `false`). Only enable it
+  on hosts with IPv6 connectivity, which Docker's default bridge network lacks: otherwise every cycle waits
+  for the IPv6 lookups to time out and logs a warning.
 - `LOG_LEVEL`: Log verbosity, one of `TRACE`, `DEBUG`, `INFO`, `NOTICE`, `WARN`, `ERROR`, `FATAL` or `NONE`
   (default: `INFO`).
 
