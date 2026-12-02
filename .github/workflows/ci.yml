@@ -5,9 +5,9 @@ on:
       - master
       - develop
   pull_request:
-    types:
-      - opened
-      - synchronize
+  workflow_call:
+permissions:
+  contents: read
 jobs:
   lints:
     name: Lints
