@@ -68,6 +68,7 @@ describe ScalewayDDNS::Updater do
 
     it "does not call the Scaleway API when no IP could be fetched" do
       WebMock.stub(:get, IPIFY_URL).to_return(status: 500)
+      WebMock.stub(:get, "https://ipv4.icanhazip.com/").to_return(status: 500)
 
       # Any Scaleway call would raise WebMock::NetConnectNotAllowedError.
       ScalewayDDNS::Updater.new(build_config(["home.example.com"])).update
