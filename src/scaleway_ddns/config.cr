@@ -35,7 +35,8 @@ module ScalewayDDNS
       @idle_minutes = parse_idle_minutes_from_env
       @domain_list = parse_domain_list_from_env
       @enable_ipv4 = parse_bool_env("ENABLE_IPV4")
-      @enable_ipv6 = parse_bool_env("ENABLE_IPV6")
+      # Off by default: hosts without IPv6, like Docker's default bridge network, would time out every cycle.
+      @enable_ipv6 = parse_bool_env("ENABLE_IPV6", default: false)
     end
 
     private def parse_idle_minutes_from_env : Int32
@@ -53,10 +54,10 @@ module ScalewayDDNS
       ENV["DOMAIN_LIST"]?.to_s.gsub(/[[:space:]]+/, nil).split(',').reject(&.blank?)
     end
 
-    # Parses a boolean environment variable, defaulting to true if unset.
-    private def parse_bool_env(var : String) : Bool
+    # Parses a boolean environment variable, returning *default* if unset.
+    private def parse_bool_env(var : String, default : Bool = true) : Bool
       value = ENV[var]?
-      return true unless value
+      return default unless value
 
       !FALSY_VALUES.includes?(value.strip.downcase)
     end
