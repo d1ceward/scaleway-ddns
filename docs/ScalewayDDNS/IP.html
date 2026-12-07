@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Crystal Docs 1.20.3">
-<meta name="crystal_docs.project_version" content="2.3.1">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="3.0.0">
 <meta name="crystal_docs.project_name" content="scaleway-ddns">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../js/doc.js"></script>
 
   <meta name="repository-name" content="scaleway-ddns">
-  <title>ScalewayDDNS::IP - scaleway-ddns 2.3.1</title>
+  <title>ScalewayDDNS::IP - scaleway-ddns 3.0.0</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        2.3.1
+        3.0.0
       </span>
     </div>
   </div>
@@ -193,14 +193,22 @@
   
   <dl>
     
-      <dt class="entry-const" id="IP_API_HOST_V4">
-        <strong>IP_API_HOST_V4</strong> = <code><span class="s">&quot;api.ipify.org&quot;</span></code>
+      <dt class="entry-const" id="IP_API_HOSTS_V4">
+        <strong>IP_API_HOSTS_V4</strong> = <code>[<span class="s">&quot;api.ipify.org&quot;</span>, <span class="s">&quot;ipv4.icanhazip.com&quot;</span>] <span class="k">of</span> <span class="t">::</span><span class="t">String</span></code>
       </dt>
       
+      <dd class="entry-const-doc">
+        <p>IPv4 lookup services, tried in order until one answers with a valid address.</p>
+      </dd>
+      
     
-      <dt class="entry-const" id="IP_API_HOST_V6">
-        <strong>IP_API_HOST_V6</strong> = <code><span class="s">&quot;api6.ipify.org&quot;</span></code>
+      <dt class="entry-const" id="IP_API_HOSTS_V6">
+        <strong>IP_API_HOSTS_V6</strong> = <code>[<span class="s">&quot;api6.ipify.org&quot;</span>, <span class="s">&quot;ipv6.icanhazip.com&quot;</span>] <span class="k">of</span> <span class="t">::</span><span class="t">String</span></code>
       </dt>
+      
+      <dd class="entry-const-doc">
+        <p>IPv6 lookup services, tried in order until one answers with a valid address.</p>
+      </dd>
       
     
   </dl>

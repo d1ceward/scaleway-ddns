@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Crystal Docs 1.20.3">
-<meta name="crystal_docs.project_version" content="2.3.1">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="3.0.0">
 <meta name="crystal_docs.project_name" content="scaleway-ddns">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../js/doc.js"></script>
 
   <meta name="repository-name" content="scaleway-ddns">
-  <title>ScalewayDDNS::AddressRecord - scaleway-ddns 2.3.1</title>
+  <title>ScalewayDDNS::AddressRecord - scaleway-ddns 3.0.0</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        2.3.1
+        3.0.0
       </span>
     </div>
   </div>
@@ -127,11 +127,13 @@
 <h1 class="type-name">
 
   <span class="kind">
-    alias
+    struct
   </span> ScalewayDDNS::<wbr>AddressRecord
 
 </h1>
 
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../ScalewayDDNS/AddressRecord.html">ScalewayDDNS::AddressRecord</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass">Object</li></ul>
 
 
 
@@ -148,16 +150,6 @@
   <p>An address record as returned by the Scaleway API.</p>
 
 
-
-  <h2>
-    <a id="alias-definition" class="anchor" href="#alias-definition">
-  <svg class="octicon-link" aria-hidden="true">
-    <use href="#octicon-link"/>
-  </svg>
-</a>
-    Alias Definition
-  </h2>
-  <code>Hash(Symbol, Int32 | String)</code>
 
 
 
@@ -192,25 +184,260 @@
 
 
   
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28id%3AString%2Cdata%3AString%2Cname%3AString%2Cttl%3AInt32%2Ctype%3AString%29-class-method" class="signature"><strong>.new</strong>(id : String, data : String, name : String, ttl : Int32, type : String)</a>
+        
+      </li>
+    
+  </ul>
+
 
   
 
   
 
   
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#clone-instance-method" class="signature"><strong>#clone</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#copy_with%28id_id%3D%40id%2Cdata_data%3D%40data%2Cname_name%3D%40name%2Cttl_ttl%3D%40ttl%2Ctype_type%3D%40type%29-instance-method" class="signature"><strong>#copy_with</strong>(id _id = @id, data _data = @data, name _name = @name, ttl _ttl = @ttl, type _type = @type)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#data%3AString-instance-method" class="signature"><strong>#data</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#id%3AString-instance-method" class="signature"><strong>#id</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#name%3AString-instance-method" class="signature"><strong>#name</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ttl%3AInt32-instance-method" class="signature"><strong>#ttl</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#type%3AString-instance-method" class="signature"><strong>#type</strong> : String</a>
+        
+      </li>
+    
+  </ul>
+
 
 
   <div class="methods-inherited">
     
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
   </div>
 
   
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(id:String,data:String,name:String,ttl:Int32,type:String)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(id : String, data : String, name : String, ttl : Int32, type : String)
+
+        <a class="method-permalink" href="#new%28id%3AString%2Cdata%3AString%2Cname%3AString%2Cttl%3AInt32%2Ctype%3AString%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
 
   
 
   
 
   
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="clone-instance-method">
+      <div class="signature">
+        
+        def <strong>clone</strong>
+
+        <a class="method-permalink" href="#clone-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="copy_with(id_id=@id,data_data=@data,name_name=@name,ttl_ttl=@ttl,type_type=@type)-instance-method">
+      <div class="signature">
+        
+        def <strong>copy_with</strong>(id _id = @id, data _data = @data, name _name = @name, ttl _ttl = @ttl, type _type = @type)
+
+        <a class="method-permalink" href="#copy_with%28id_id%3D%40id%2Cdata_data%3D%40data%2Cname_name%3D%40name%2Cttl_ttl%3D%40ttl%2Ctype_type%3D%40type%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="data:String-instance-method">
+      <div class="signature">
+        
+        def <strong>data</strong> : String
+
+        <a class="method-permalink" href="#data%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="id:String-instance-method">
+      <div class="signature">
+        
+        def <strong>id</strong> : String
+
+        <a class="method-permalink" href="#id%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="name:String-instance-method">
+      <div class="signature">
+        
+        def <strong>name</strong> : String
+
+        <a class="method-permalink" href="#name%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ttl:Int32-instance-method">
+      <div class="signature">
+        
+        def <strong>ttl</strong> : Int32
+
+        <a class="method-permalink" href="#ttl%3AInt32-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="type:String-instance-method">
+      <div class="signature">
+        
+        def <strong>type</strong> : String
+
+        <a class="method-permalink" href="#type%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+
 
 
 </div>

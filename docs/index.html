@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Crystal Docs 1.20.3">
-<meta name="crystal_docs.project_version" content="2.3.1">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="3.0.0">
 <meta name="crystal_docs.project_name" content="scaleway-ddns">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="js/doc.js"></script>
 
   <meta name="repository-name" content="scaleway-ddns">
-  <title>scaleway-ddns 2.3.1</title>
+  <title>scaleway-ddns 3.0.0</title>
   <script type="text/javascript">
   CrystalDocs.base_path = "";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        2.3.1
+        3.0.0
       </span>
     </div>
   </div>
@@ -124,10 +124,10 @@
 
 
 <div class="main-content">
-<h1><a id="scaleway-ddns-v2.3.1" class="anchor" href="#scaleway-ddns-v2.3.1">  <svg class="octicon-link" aria-hidden="true">
+<h1><a id="scaleway-ddns-v3.0.0" class="anchor" href="#scaleway-ddns-v3.0.0">  <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
   </svg>
-</a>scaleway-ddns (v2.3.1)</h1>
+</a>scaleway-ddns (v3.0.0)</h1>
 <p><img src="https://github.com/d1ceward/scaleway-ddns/actions/workflows/ci.yml/badge.svg?branch=master" alt="GitHub Workflow Status (main)" />
 <a href="https://hub.docker.com/r/d1ceward/scaleway-ddns"><img src="https://img.shields.io/docker/pulls/d1ceward/scaleway-ddns.svg?logo=docker" alt="Docker Pulls" /></a>
 <a href="https://github.com/users/d1ceward/packages/container/package/scaleway-ddns"><img src="https://img.shields.io/badge/GHCR-Available-blue?logo=github" alt="GHCR" /></a>
@@ -191,14 +191,18 @@
       IDLE_MINUTES: 10
       DOMAIN_LIST: myfirstdomain.com,anotherone.com
       ENABLE_IPV4: true   # Optional, enables IPv4 address updates (default: true)
-      ENABLE_IPV6: false  # Optional, enables IPv6 address updates (default: true)</code></pre>
+      ENABLE_IPV6: false  # Optional, enables IPv6 address updates (default: false)</code></pre>
 <p><strong>Environment Variables:</strong></p>
 <ul>
 <li><code>SCW_SECRET_KEY</code> (<strong>required</strong>): Your Scaleway API secret key.</li>
 <li><code>IDLE_MINUTES</code>: Minutes between IP checks (default: 60, min: 1, max: 1440).</li>
 <li><code>DOMAIN_LIST</code>: Comma-separated domains to update, see below.</li>
 <li><code>ENABLE_IPV4</code>: Set to <code>true</code> or <code>false</code> to enable/disable IPv4 updates (default: <code>true</code>).</li>
-<li><code>ENABLE_IPV6</code>: Set to <code>true</code> or <code>false</code> to enable/disable IPv6 updates (default: <code>true</code>).</li>
+<li><code>ENABLE_IPV6</code>: Set to <code>true</code> or <code>false</code> to enable/disable IPv6 updates (default: <code>false</code>). Only enable it
+on hosts with IPv6 connectivity, which Docker's default bridge network lacks: otherwise every cycle waits
+for the IPv6 lookups to time out and logs a warning.</li>
+<li><code>LOG_LEVEL</code>: Log verbosity, one of <code>TRACE</code>, <code>DEBUG</code>, <code>INFO</code>, <code>NOTICE</code>, <code>WARN</code>, <code>ERROR</code>, <code>FATAL</code> or <code>NONE</code>
+(default: <code>INFO</code>).</li>
 </ul>
 <p><strong>Domains and DNS zones:</strong></p>
 <p>Scaleway stores every record inside a DNS zone, so each <code>DOMAIN_LIST</code> entry is split in two: the zone
@@ -222,7 +226,7 @@ while the remaining entries are still updated.</p>
   </svg>
 </a>Linux</h3>
 <p>Download the executable:</p>
-<pre><code class="language-shell">wget --no-verbose -O scaleway-ddns https://github.com/d1ceward/scaleway-ddns/releases/download/v2.3.1/scaleway-ddns-linux-amd64</code></pre>
+<pre><code class="language-shell">wget --no-verbose -O scaleway-ddns https://github.com/d1ceward/scaleway-ddns/releases/download/v3.0.0/scaleway-ddns-linux-amd64</code></pre>
 <p>Make it executable:</p>
 <pre><code class="language-shell">chmod +x scaleway-ddns</code></pre>
 <p>Run the service:</p>
@@ -233,13 +237,13 @@ while the remaining entries are still updated.</p>
     <use href="#octicon-link"/>
   </svg>
 </a>Contributing</h2>
-<p>Bug reports and pull requests are welcome on GitHub at https://github.com/d1ceward/scaleway-ddns. By contributing you agree to abide by the Code of Merit.</p>
+<p>Bug reports and pull requests are welcome on GitHub at https://github.com/d1ceward/scaleway-ddns. By contributing you agree to abide by the <a href="CODE_OF_CONDUCT.md">Code of Merit</a>.</p>
 <ol>
 <li>Fork it (<a href="https://github.com/d1ceward/scaleway-ddns/fork">https://github.com/d1ceward/scaleway-ddns/fork</a>)</li>
-<li>Create your feature branch (<code>git checkout -b my-new-feature</code>)</li>
+<li>Create your branch from <code>develop</code> (<code>git checkout -b feature/my-new-feature develop</code>)</li>
 <li>Commit your changes (<code>git commit -am 'Add some feature'</code>)</li>
-<li>Push to the branch (<code>git push origin my-new-feature</code>)</li>
-<li>Create a new Pull Request</li>
+<li>Push to the branch (<code>git push origin feature/my-new-feature</code>)</li>
+<li>Create a new Pull Request targeting <code>develop</code></li>
 </ol>
 <h2><a id="development-building-and-running" class="anchor" href="#development-building-and-running">
   <svg class="octicon-link" aria-hidden="true">

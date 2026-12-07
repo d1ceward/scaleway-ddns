@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Crystal Docs 1.20.3">
-<meta name="crystal_docs.project_version" content="2.3.1">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="3.0.0">
 <meta name="crystal_docs.project_name" content="scaleway-ddns">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../js/doc.js"></script>
 
   <meta name="repository-name" content="scaleway-ddns">
-  <title>ScalewayDDNS::HTTPHelper - scaleway-ddns 2.3.1</title>
+  <title>ScalewayDDNS::HTTPHelper - scaleway-ddns 3.0.0</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        2.3.1
+        3.0.0
       </span>
     </div>
   </div>
@@ -218,15 +218,6 @@
       </dd>
       
     
-      <dt class="entry-const" id="RETRY_DELAY">
-        <strong>RETRY_DELAY</strong> = <code><span class="n">1</span>.second</code>
-      </dt>
-      
-      <dd class="entry-const-doc">
-        <p>Base delay between two attempts, multiplied by the attempt number.</p>
-      </dd>
-      
-    
   </dl>
 
 
@@ -247,7 +238,21 @@
       <li class="entry-summary">
         <a href="#execute%28host%3AString%2Cmethod%3AString%2Cpath%3AString%2Cheaders%3AHTTP%3A%3AHeaders%7CNil%3Dnil%2Cbody%3AString%7CNil%3Dnil%29%3AHTTP%3A%3AClient%3A%3AResponse-class-method" class="signature"><strong>.execute</strong>(host : String, method : String, path : String, headers : HTTP::Headers | Nil = <span class="n">nil</span>, body : String | Nil = <span class="n">nil</span>) : HTTP::Client::Response</a>
         
-          <div class="summary"><p>Executes a request against <em>host</em>, retrying transient connection failures.</p></div>
+          <div class="summary"><p>Executes a request against <em>host</em>, retrying transient connection failures and server errors.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#retry_delay%3ATime%3A%3ASpan-class-method" class="signature"><strong>.retry_delay</strong> : Time::Span</a>
+        
+          <div class="summary"><p>Base delay between two attempts, multiplied by the attempt number.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#retry_delay%3D%28retry_delay%3ATime%3A%3ASpan%29-class-method" class="signature"><strong>.retry_delay=</strong>(retry_delay : Time::Span)</a>
+        
+          <div class="summary"><p>Base delay between two attempts, multiplied by the attempt number.</p></div>
         
       </li>
     
@@ -285,9 +290,47 @@
       
         <div class="doc">
           
-          <p>Executes a request against <em>host</em>, retrying transient connection failures.</p>
-<p>Returns a synthetic 408 response when every attempt fails, so that callers only have to deal with a
-status code.</p>
+          <p>Executes a request against <em>host</em>, retrying transient connection failures and server errors.</p>
+<p>Returns a synthetic 408 response when every attempt fails to connect, so that callers only have to deal
+with a status code.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="retry_delay:Time::Span-class-method">
+      <div class="signature">
+        
+        def self.<strong>retry_delay</strong> : Time::Span
+
+        <a class="method-permalink" href="#retry_delay%3ATime%3A%3ASpan-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Base delay between two attempts, multiplied by the attempt number.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="retry_delay=(retry_delay:Time::Span)-class-method">
+      <div class="signature">
+        
+        def self.<strong>retry_delay=</strong>(retry_delay : Time::Span)
+
+        <a class="method-permalink" href="#retry_delay%3D%28retry_delay%3ATime%3A%3ASpan%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Base delay between two attempts, multiplied by the attempt number.</p>
         </div>
       
       <br/>
